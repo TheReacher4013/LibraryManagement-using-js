@@ -1,0 +1,226 @@
+
+:root {
+    --primary-bg: #232526;
+    --primary-color: #fff;
+    --accent: #ff9800;
+    --accent-dark: #e65100;
+    --form-bg: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    --form-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --input-bg: #f9fafb;
+    --input-border: #bdbdbd;
+    --text: #232526;
+    --bg: #f4f4f4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #f8fafc 0%, #e0eafc 100%);
+    color: var(--text);
+    padding: 1em;
+}
+
+
+.main-header {
+    background-color: var(--primary-bg);
+    color: var(--primary-color);
+    padding: 1em 0;
+    text-align: center;
+}
+
+
+.main-header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+
+/* Form Styles */
+
+.form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 2em;
+    width: 100%;
+}
+
+
+.form-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 2em auto;
+    padding: 2.5em 2em;
+    background: var(--form-bg);
+    border-radius: 18px;
+    box-shadow: var(--form-shadow);
+    border: 1.5px solid #e3e3e3;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+}
+
+
+.form-container h2 {
+    margin-bottom: 1em;
+    font-size: 2em;
+    color: var(--accent-dark);
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(255, 152, 0, 0.08);
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    color: var(--primary-bg);
+    letter-spacing: 0.5px;
+}
+
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="date"],
+.form-container input[type="number"] {
+    width: 100%;
+    padding: 1em;
+    margin-bottom: 1.2em;
+    border: 1.5px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    font-size: 1em;
+    color: var(--primary-bg);
+    transition: border 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(31, 38, 135, 0.04);
+}
+.form-container input[type="text"]:focus,
+.form-container input[type="email"]:focus,
+.form-container input[type="date"]:focus,
+.form-container input[type="number"]:focus {
+    border: 1.5px solid var(--accent);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.10);
+}
+
+
+.form-container button[type="submit"] {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    padding: 1em 2.2em;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.15);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+    margin-top: 0.5em;
+}
+.form-container button[type="submit"]:hover {
+    background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 100%);
+    box-shadow: 0 6px 18px rgba(255, 152, 0, 0.18);
+    transform: translateY(-2px) scale(1.04);
+}
+
+
+/* book container css */
+ 
+
+#book-collection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2em;
+    background: linear-gradient(120deg, #f8fafc 0%, #e0eafc 100%);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.08);
+    margin-bottom: 2em;
+}
+
+
+.book-item {
+    background-color: #fff;
+    border: 1.5px solid #e3e3e3;
+    border-radius: 14px;
+    padding: 1.5em 1em 1.5em 1em;
+    margin: 1em;
+    width: calc(25% - 2em);
+    box-shadow: 0 2px 12px rgba(31, 38, 135, 0.07);
+    transition: box-shadow 0.3s, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.book-item:hover {
+    box-shadow: 0 8px 24px rgba(255, 152, 0, 0.13);
+    border-color: var(--accent);
+}
+
+.book-item button {
+    margin-top: 0.7em;
+    margin-right: 0.7em;
+    padding: 0.7em 1.5em;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.08);
+    outline: none;
+}
+.book-item button[id^="borrow-"] {
+    background: linear-gradient(90deg, #ff9800 0%, #e65100 100%);
+    color: #fff;
+}
+.book-item button[id^="borrow-"]:hover {
+    background: linear-gradient(90deg, #e65100 0%, #ff9800 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(255, 152, 0, 0.18);
+    transform: translateY(-2px) scale(1.04);
+}
+.book-item button[id^="return-"] {
+    background: linear-gradient(90deg, #00b09b 0%, #96c93d 100%);
+    color: #fff;
+}
+.book-item button[id^="return-"]:hover {
+    background: linear-gradient(90deg, #96c93d 0%, #00b09b 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 176, 155, 0.18);
+    transform: translateY(-2px) scale(1.04);
+}
+
+@media (max-width: 900px) {
+    .book-item {
+        width: calc(50% - 2em);
+    }
+}
+
+@media (max-width: 600px) {
+    .book-item {
+        width: 100%;
+    }
+}
+
+.book-item h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #35424a;
+}
+
+.book-item p {
+    margin: 0.5em 0;
+} 
